@@ -1,0 +1,22 @@
+{
+  "name": "querycraft-sql-dashboard",
+  "version": "1.0.0",
+  "description": "Visual SQL learning dashboard with Node.js, Express, SQLite, HTML, CSS, and JavaScript",
+  "main": "server/server.js",
+  "scripts": {
+    "dev": "nodemon server/server.js",
+    "start": "node server/server.js",
+    "seed": "node server/db/seed.js"
+  },
+  "keywords": ["sql", "sqlite", "nodejs", "express", "database", "dashboard", "cse"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.3",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

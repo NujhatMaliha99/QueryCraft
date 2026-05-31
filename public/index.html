@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QueryCraft | Visual SQL Learning Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">QC</div>
+      <div>
+        <h2>QueryCraft</h2>
+        <p>SQL Learning Lab</p>
+      </div>
+    </div>
+
+    <nav>
+      <button class="nav-btn active" data-page="dashboard">Dashboard</button>
+      <button class="nav-btn" data-page="editor">SQL Editor</button>
+      <button class="nav-btn" data-page="schema">Schema Explorer</button>
+      <button class="nav-btn" data-page="erd">ERD View</button>
+      <button class="nav-btn" data-page="learn">Learn SQL</button>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <section id="dashboard" class="page active">
+      <div class="hero">
+        <span>SQL + UI/UX + Database Concepts</span>
+        <h1>Visual SQL Learning Dashboard</h1>
+        <p>Practice SQL queries, explore relational tables, inspect schema, and understand joins using a clean interactive dashboard.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><p>Students</p><h3 id="studentsCount">0</h3></div>
+        <div class="stat-card"><p>Courses</p><h3 id="coursesCount">0</h3></div>
+        <div class="stat-card"><p>Enrollments</p><h3 id="enrollmentsCount">0</h3></div>
+        <div class="stat-card"><p>Instructors</p><h3 id="instructorsCount">0</h3></div>
+      </div>
+
+      <div class="grid-two">
+        <div class="panel">
+          <h3>Students by Department</h3>
+          <canvas id="departmentChart"></canvas>
+        </div>
+        <div class="panel">
+          <h3>Course Enrollment</h3>
+          <canvas id="enrollmentChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="editor" class="page">
+      <div class="page-header">
+        <h1>SQL Editor</h1>
+        <p>Run SELECT queries on the sample university database.</p>
+      </div>
+
+      <div class="editor-layout">
+        <div class="query-panel">
+          <div class="editor-toolbar">
+            <select id="sampleQuerySelect">
+              <option value="">Choose sample query</option>
+            </select>
+            <button id="runQueryBtn">Run Query</button>
+          </div>
+          <textarea id="sqlEditor" spellcheck="false">SELECT * FROM students;</textarea>
+          <p id="queryMessage"></p>
+        </div>
+
+        <div class="help-panel">
+          <h3>Allowed Queries</h3>
+          <p>This learning environment allows SELECT and WITH queries only.</p>
+          <ul>
+            <li>SELECT</li>
+            <li>WHERE</li>
+            <li>JOIN</li>
+            <li>GROUP BY</li>
+            <li>ORDER BY</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="result-header">
+          <h3>Query Result</h3>
+          <p id="queryStats">No query executed yet.</p>
+        </div>
+        <div class="table-wrap">
+          <table id="resultTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="schema" class="page">
+      <div class="page-header">
+        <h1>Schema Explorer</h1>
+        <p>View database tables, columns, and sample rows.</p>
+      </div>
+
+      <div class="schema-layout">
+        <div class="panel">
+          <h3>Tables</h3>
+          <div id="tableList" class="table-list"></div>
+        </div>
+
+        <div class="panel">
+          <h3 id="tableTitle">Select a table</h3>
+          <div id="columnDetails"></div>
+          <div class="table-wrap">
+            <table id="sampleRowsTable"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="erd" class="page">
+      <div class="page-header">
+        <h1>ERD View</h1>
+        <p>Understand relationships between the sample database tables.</p>
+      </div>
+
+      <div class="erd-canvas">
+        <div class="erd-table" style="left: 60px; top: 80px;">
+          <h3>students</h3>
+          <p>id PK</p><p>name</p><p>department</p><p>gpa</p>
+        </div>
+
+        <div class="erd-table" style="left: 430px; top: 80px;">
+          <h3>enrollments</h3>
+          <p>id PK</p><p>student_id FK</p><p>course_id FK</p><p>grade</p>
+        </div>
+
+        <div class="erd-table" style="left: 800px; top: 80px;">
+          <h3>courses</h3>
+          <p>id PK</p><p>title</p><p>department_id FK</p><p>instructor_id FK</p>
+        </div>
+
+        <div class="erd-table" style="left: 430px; top: 360px;">
+          <h3>departments</h3>
+          <p>id PK</p><p>name</p><p>building</p>
+        </div>
+
+        <div class="erd-table" style="left: 800px; top: 360px;">
+          <h3>instructors</h3>
+          <p>id PK</p><p>name</p><p>department</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="learn" class="page">
+      <div class="page-header">
+        <h1>Learn SQL</h1>
+        <p>Quick SQL concepts with examples.</p>
+      </div>
+
+      <div class="learn-grid">
+        <article class="learn-card">
+          <h3>SELECT</h3>
+          <pre>SELECT * FROM students;</pre>
+          <p>Retrieves data from a table.</p>
+        </article>
+
+        <article class="learn-card">
+          <h3>WHERE</h3>
+          <pre>SELECT * FROM students WHERE gpa > 3.5;</pre>
+          <p>Filters rows based on a condition.</p>
+        </article>
+
+        <article class="learn-card">
+          <h3>JOIN</h3>
+          <pre>SELECT students.name, courses.title
+FROM enrollments
+JOIN students ON enrollments.student_id = students.id
+JOIN courses ON enrollments.course_id = courses.id;</pre>
+          <p>Combines data from multiple related tables.</p>
+        </article>
+
+        <article class="learn-card">
+          <h3>GROUP BY</h3>
+          <pre>SELECT department, COUNT(*) 
+FROM students 
+GROUP BY department;</pre>
+          <p>Groups rows and calculates aggregate values.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/schema.js"></script>
+</body>
+</html>
